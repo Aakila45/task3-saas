@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SaaS Dashboard UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --primary: #4f46e5;
+    --secondary: #06b6d4;
+    --accent: #22c55e;
+    --dark: #0f172a;
+    --light: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(120deg, #e0e7ff, #f0fdfa);
+    color: var(--dark);
+}
+
+/* Layout */
+.dashboard {
+    display: flex;
+    height: 100vh;
+    animation: fadeIn 1s ease;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(to bottom, #312e81, #1e293b);
+    color: white;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.menu a {
+    display: block;
+    color: #c7d2fe;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.menu a:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(6px);
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.user {
+    background: var(--primary);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    animation: floatUp 0.7s ease;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #64748b;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
+
+/* Charts */
+.chart {
+    height: 160px;
+    border-radius: 12px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.chart::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.15),
+        rgba(255,255,255,0.15) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    animation: move 3s linear infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes floatUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes move {
+    from { background-position: 0 0; }
+    to { background-position: 40px 40px; }
+}
+
+/* Footer */
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">SaaSFlow</div>
+        <nav class="menu">
+            <a href="#">Dashboard</a>
+            <a href="#">Analytics</a>
+            <a href="#">Billing</a>
+            <a href="#">Users</a>
+            <a href="#">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="user">Admin</div>
+        </div>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Monthly Revenue</h3>
+                <p>₹1,25,000</p>
+                <div class="chart"></div>
+            </div>
+
+            <div class="card">
+                <h3>Active Users</h3>
+                <p>3,482</p>
+                <div class="chart" style="background:linear-gradient(to right,#22c55e,#4ade80)"></div>
+            </div>
+
+            <div class="card">
+                <h3>Conversion Rate</h3>
+                <p>4.8%</p>
+                <div class="chart" style="background:linear-gradient(to right,#f97316,#facc15)"></div>
+            </div>
+
+            <div class="card">
+                <h3>Server Uptime</h3>
+                <p>99.9%</p>
+                <div class="chart" style="background:linear-gradient(to right,#06b6d4,#38bdf8)"></div>
+            </div>
+        </section>
+
+        <div class="footer">
+            Built steady, scaled strong — SaaS that grows with time.
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
